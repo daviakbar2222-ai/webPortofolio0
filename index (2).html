@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portofolio pribadi dan karya saya." />
+  <title>Portofolio | Nama Kamu</title>
+
+  <!-- Framework Bootstrap 5 -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Font dan ikon -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #11182b;
+      --surface-light: #171f35;
+      --text: #f3f5fb;
+      --muted: #a6afc3;
+      --accent: #a5f26e;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    h1, h2, h3, .navbar-brand {
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .navbar {
+      background: rgba(11, 16, 32, 0.9);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+
+    .navbar-brand {
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+
+    .navbar-brand span,
+    .accent {
+      color: var(--accent);
+    }
+
+    .nav-link {
+      color: var(--muted);
+      margin-left: 15px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--accent);
+    }
+
+    .navbar-toggler {
+      border-color: var(--border);
+    }
+
+    .navbar-toggler-icon {
+      filter: invert(1);
+    }
+
+    section {
+      padding: 100px 0;
+      scroll-margin-top: 70px;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 120px;
+      background:
+        radial-gradient(circle at 80% 30%, rgba(165, 242, 110, 0.1), transparent 25%),
+        radial-gradient(circle at 15% 75%, rgba(95, 120, 255, 0.1), transparent 30%);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      background: rgba(165, 242, 110, 0.09);
+      border: 1px solid rgba(165, 242, 110, 0.2);
+      border-radius: 30px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -4px;
+    }
+
+    .hero p,
+    .section-intro {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .hero p {
+      max-width: 560px;
+      font-size: 1.05rem;
+      margin: 24px 0 30px;
+    }
+
+    .btn-accent {
+      color: #0b1020;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .btn-accent:hover {
+      color: #0b1020;
+      background: #bcff8e;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 20px;
+      transition: 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .profile-wrap {
+      position: relative;
+      width: min(360px, 80vw);
+      margin: 30px auto;
+    }
+
+    .profile-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 15px -15px -15px 15px;
+      border: 1px solid var(--accent);
+      border-radius: 24px;
+      transform: rotate(5deg);
+    }
+
+    .profile-photo {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1.1;
+      object-fit: cover;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      filter: saturate(0.85);
+    }
+
+    .section-label {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      margin-bottom: 18px;
+    }
+
+    .content-card,
+    .skill-card,
+    .project-card,
+    .contact-card {
+      height: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .content-card,
+    .skill-card,
+    .contact-card {
+      padding: 26px;
+    }
+
+    .content-card:hover,
+    .skill-card:hover,
+    .project-card:hover,
+    .contact-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(165, 242, 110, 0.5);
+    }
+
+    .content-card p,
+    .skill-card p,
+    .project-card p,
+    .contact-card p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .detail-item {
+      display: flex;
+      gap: 12px;
+      color: var(--muted);
+      margin-top: 15px;
+    }
+
+    .detail-item i {
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .skill-icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      color: var(--accent);
+      background: rgba(165, 242, 110, 0.1);
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-size: 1.2rem;
+    }
+
+    .progress {
+      height: 6px;
+      background: #252d41;
+      margin-top: 14px;
+    }
+
+    .progress-bar {
+      background: var(--accent);
+    }
+
+    .project-card {
+      overflow: hidden;
+    }
+
+    .project-image {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      background: var(--surface-light);
+    }
+
+    .project-body {
+      padding: 22px;
+    }
+
+    .project-tag {
+      display: inline-block;
+      color: var(--accent);
+      background: rgba(165, 242, 110, 0.09);
+      border-radius: 20px;
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      margin: 0 5px 10px 0;
+    }
+
+    .project-link {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .project-link:hover {
+      color: #c4ffa0;
+    }
+
+    .contact-link {
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .contact-link:hover {
+      color: var(--accent);
+    }
+
+    footer {
+      padding: 25px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .social-link {
+      display: inline-grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      margin-right: 8px;
+      transition: 0.2s ease;
+    }
+
+    .social-link:hover {
+      color: var(--bg);
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    @media (max-width: 767px) {
+      section {
+        padding: 75px 0;
+      }
+
+      .hero {
+        text-align: center;
+        padding-top: 115px;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .nav-link {
+        margin-left: 0;
+        padding: 10px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigasi -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#home">portfolio<span>.</span></a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNav"
+        aria-controls="mainNav"
+        aria-expanded="false"
+        aria-label="Buka navigasi"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#home">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">Tentang</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Kemampuan</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Proyek</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Kontak</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Beranda -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-7">
+            <span class="eyebrow"><i class="fa-solid fa-circle me-2"></i>Mahasiswa & Web Developer</span>
+            <h1>Halo, saya <span class="accent">Davi Maulana Akbar.</span></h1>
+            <p>
+              Saya mahasiswa yang tertarik pada pengembangan web dan desain digital.
+              Saya senang mengubah ide menjadi website yang menarik, responsif, dan mudah digunakan.
+            </p>
+            <a class="btn btn-accent me-2 mb-2" href="#projects">Lihat Proyek</a>
+            <a class="btn btn-outline mb-2" href="#contact">Hubungi Saya</a>
+
+            <div class="mt-4">
+              <a class="social-link" href="https://github.com/" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+              <a class="social-link" href="https://linkedin.com/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a class="social-link" href="https://instagram.com/" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+<div class="col-lg-5">
+    <div class="profile-wrap">
+        <img
+            class="profile-photo"
+            src="./images/profil.jpg"
+            alt="Foto Profil Davi Maulana Akbar"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tentang Saya -->
+    <section id="about">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-5">
+            <p class="section-label">Tentang Saya</p>
+            <h2 class="section-title">Belajar, berkarya, dan terus berkembang.</h2>
+          </div>
+          <div class="col-lg-7">
+            <div class="content-card">
+              <p>
+                Nama saya <strong>Davi Maulana Akbar </strong>, mahasiswa
+                <strong>Program Studi Sistem Informasi </strong> di
+                <strong>Universitas Pamulang Serang</strong>. Saya memiliki minat pada front-end
+                development, UI/UX, dan teknologi web.
+              </p>
+              <p class="mb-0">
+                Saya senang belajar hal baru, bekerja sama dalam tim, dan membuat
+                solusi digital yang bermanfaat. Saat ini saya terus mengembangkan
+                kemampuan melalui tugas kuliah dan proyek pribadi.
+              </p>
+              <div class="row mt-3">
+                <div class="col-sm-6">
+                  <div class="detail-item"><i class="fa-solid fa-location-dot"></i><span>Kota,Serang </span></div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="detail-item"><i class="fa-solid fa-graduation-cap"></i><span>Mahasiswa Sistem Informasi</span></div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="detail-item"><i class="fa-solid fa-envelope"></i><span>daviakbar2222@gamil.com</span></div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="detail-item"><i class="fa-solid fa-code"></i><span>Front-end Developer</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kemampuan -->
+    <section id="skills">
+      <div class="container">
+        <div class="text-center mb-5">
+          <p class="section-label">Kemampuan</p>
+          <h2 class="section-title">Teknologi yang saya gunakan</h2>
+          <p class="section-intro">Beberapa kemampuan yang terus saya pelajari dan kembangkan.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-6 col-lg-3">
+            <div class="skill-card">
+              <div class="skill-icon"><i class="fa-brands fa-html5"></i></div>
+              <h3 class="h5">HTML</h3>
+              <p>Struktur halaman web yang rapi dan semantik.</p>
+              <div class="progress"><div class="progress-bar" style="width: 90%"></div></div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="skill-card">
+              <div class="skill-icon"><i class="fa-brands fa-css3-alt"></i></div>
+              <h3 class="h5">CSS</h3>
+              <p>Tampilan responsif dan desain antarmuka.</p>
+              <div class="progress"><div class="progress-bar" style="width: 85%"></div></div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="skill-card">
+              <div class="skill-icon"><i class="fa-brands fa-js"></i></div>
+              <h3 class="h5">JavaScript</h3>
+              <p>Interaksi dan fungsi dasar pada website.</p>
+              <div class="progress"><div class="progress-bar" style="width: 70%"></div></div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="skill-card">
+              <div class="skill-icon"><i class="fa-brands fa-bootstrap"></i></div>
+              <h3 class="h5">Bootstrap</h3>
+              <p>Framework untuk membangun layout responsif.</p>
+              <div class="progress"><div class="progress-bar" style="width: 75%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyek -->
+    <section id="projects">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
+          <div>
+            <p class="section-label">Portofolio</p>
+            <h2 class="section-title mb-0">Proyek pilihan</h2>
+          </div>
+          <p class="section-intro mb-1">Beberapa karya dan proyek latihan saya.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <article class="project-card">
+              <img class="project-image" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" alt="Dashboard analitik" />
+              <div class="project-body">
+                <span class="project-tag">HTML</span><span class="project-tag">CSS</span>
+                <h3 class="h5">Dashboard Analitik</h3>
+                <p>Dashboard sederhana untuk menampilkan data dan ringkasan statistik.</p>
+                <a class="project-link" href="#">Lihat detail <i class="fa-solid fa-arrow-right ms-1"></i></a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="project-card">
+              <img class="project-image" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80" alt="Website portofolio" />
+              <div class="project-body">
+                <span class="project-tag">Bootstrap</span><span class="project-tag">Responsive</span>
+                <h3 class="h5">Website Portofolio</h3>
+                <p>Website pribadi untuk memperkenalkan diri dan menampilkan karya.</p>
+                <a class="project-link" href="#">Lihat detail <i class="fa-solid fa-arrow-right ms-1"></i></a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="project-card">
+              <img class="project-image" src="https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=900&q=80" alt="Aplikasi daftar tugas" />
+              <div class="project-body">
+                <span class="project-tag">JavaScript</span><span class="project-tag">UI</span>
+                <h3 class="h5">Aplikasi Daftar Tugas</h3>
+                <p>Aplikasi pencatat tugas sederhana dengan fitur tambah dan hapus.</p>
+                <a class="project-link" href="#">Lihat detail <i class="fa-solid fa-arrow-right ms-1"></i></a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="project-card">
+              <img class="project-image" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Landing page wisata" />
+              <div class="project-body">
+                <span class="project-tag">Landing Page</span><span class="project-tag">CSS</span>
+                <h3 class="h5">Landing Page Wisata</h3>
+                <p>Halaman promosi destinasi wisata dengan desain yang menarik.</p>
+                <a class="project-link" href="#">Lihat detail <i class="fa-solid fa-arrow-right ms-1"></i></a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="project-card">
+              <img class="project-image" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80" alt="Toko online" />
+              <div class="project-body">
+                <span class="project-tag">Bootstrap</span><span class="project-tag">E-commerce</span>
+                <h3 class="h5">Katalog Toko Online</h3>
+                <p>Tampilan katalog produk dengan kategori dan tombol pemesanan.</p>
+                <a class="project-link" href="#">Lihat detail <i class="fa-solid fa-arrow-right ms-1"></i></a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="project-card">
+              <img class="project-image" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="Website edukasi" />
+              <div class="project-body">
+                <span class="project-tag">Web Design</span><span class="project-tag">HTML</span>
+                <h3 class="h5">Website Edukasi</h3>
+                <p>Konsep halaman belajar online dengan informasi materi dan kelas.</p>
+                <a class="project-link" href="#">Lihat detail <i class="fa-solid fa-arrow-right ms-1"></i></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="contact">
+      <div class="container">
+        <div class="text-center mb-5">
+          <p class="section-label">Kontak</p>
+          <h2 class="section-title">Mari terhubung</h2>
+          <p class="section-intro">Punya pertanyaan atau ingin bekerja sama? Hubungi saya melalui kontak berikut.</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-4">
+            <div class="contact-card text-center">
+              <div class="skill-icon mx-auto"><i class="fa-solid fa-envelope"></i></div>
+              <h3 class="h5">Email</h3>
+              <a class="contact-link" href="mailto:nama@email.com">daviakbar2222@gmail.com</a>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="contact-card text-center">
+              <div class="skill-icon mx-auto"><i class="fa-brands fa-whatsapp"></i></div>
+              <h3 class="h5">WhatsApp</h3>
+              <a class="contact-link" href="https://wa.me/6281234567890">+62 895-4050-93434</a>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="contact-card text-center">
+              <div class="skill-icon mx-auto"><i class="fa-brands fa-github"></i></div>
+              <h3 class="h5">GitHub</h3>
+              <a class="contact-link" href="https://github.com/username">daviakbar2222-ai</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p class="mb-0">© <span id="year"></span> daviakbar. Dibuat dengan HTML, CSS, JavaScript & Bootstrap.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Tahun footer otomatis
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Tutup menu mobile setelah tautan navigasi dipilih
+    const navLinks = document.querySelectorAll(".navbar-nav .nav-link");
+    const navMenu = document.getElementById("mainNav");
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        if (navMenu.classList.contains("show")) {
+          bootstrap.Collapse.getOrCreateInstance(navMenu).hide();
+        }
+      });
+    });
+
+    // Menandai menu sesuai section yang sedang terlihat
+    const sections = document.querySelectorAll("main section[id]");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            navLinks.forEach((link) => {
+              link.classList.toggle(
+                "active",
+                link.getAttribute("href") === `#${entry.target.id}`
+              );
+            });
+          }
+        });
+      },
+      { threshold: 0.45 }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  </script>
+</body>
+</html>
